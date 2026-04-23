@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Tokens ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #ffffff;
+      --ink:     #111111;
+      --mid:     #555555;
+      --faint:   #e8e8e8;
+      --accent:  #1a1a1a;
+      --rule:    1px solid var(--faint);
+
+      --serif:   'DM Serif Display', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+
+      --nav-h:   72px;
+      --max:     1100px;
+      --col:     clamp(1.5rem, 5vw, 4rem);
+
+      --ease:    cubic-bezier(.25, .46, .45, .94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Utilities ───────────────────────────────────────────────── */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--col); }
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .divider { width: 40px; height: 2px; background: var(--ink); margin-bottom: 2rem; }
+
+    /* ── Navigation ──────────────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: var(--rule);
+      display: flex; align-items: center;
+      transition: box-shadow .3s var(--ease);
+    }
+    #nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.06); }
+
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 var(--col);
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -.01em;
+    }
+    .nav-logo span { font-style: italic; }
+
+    .nav-links {
+      display: flex; gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 400;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      position: relative;
+      transition: color .2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0; height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transition: transform .25s var(--ease);
+      transform-origin: left;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--ink); }
+
+    .nav-cta {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--ink);
+      padding: .55rem 1.25rem;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: #333; transform: translateY(-1px); }
+
+    /* ── Page sections (SPA via JS) ──────────────────────────────── */
+    .page { display: none; padding-top: var(--nav-h); animation: fadeUp .5s var(--ease) both; }
+    .page.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       HOME PAGE
+    ══════════════════════════════════════════════════════════════ */
+    #home {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* Hero */
+    .hero {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 8rem var(--col) 6rem;
+      max-width: var(--max); margin: 0 auto; width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--mid);
+    }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      margin-bottom: 1.75rem;
+      color: var(--ink);
+    }
+    .hero-headline em { font-style: italic; color: var(--mid); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      font-weight: 300;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .85rem 2rem;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .btn-primary:hover { background: #333; transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .8rem;
+      font-weight: 400;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: .1rem;
+      transition: opacity .2s;
+    }
+    .btn-ghost:hover { opacity: .55; }
+
+    /* Hero visual side */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      width: 100%; max-width: 400px;
+      border: var(--rule);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: 8px; left: 8px; right: -8px; bottom: -8px;
+      border: var(--rule);
+      z-index: -1;
+    }
+
+    .card-label {
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-row {
+      display: flex; gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: var(--rule);
+    }
+    .stat-row:last-child { border-bottom: none; }
+
+    .stat-bar-wrap { flex: 1; }
+    .stat-label { font-size: .75rem; color: var(--mid); margin-bottom: .5rem; }
+    .stat-bar {
+      height: 4px; background: var(--faint);
+      position: relative; border-radius: 2px; overflow: hidden;
+    }
+    .stat-fill {
+      position: absolute; top: 0; left: 0; bottom: 0;
+      background: var(--ink); border-radius: 2px;
+      animation: barGrow 1.2s var(--ease) .4s both;
+    }
+    @keyframes barGrow { from { width: 0 !important; } }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--ink);
+      line-height: 1;
+      padding-top: .15rem;
+    }
+
+    /* Home metrics strip */
+    .metrics-strip {
+      border-top: var(--rule);
+      padding: 2.5rem var(--col);
+      max-width: var(--max); margin: 0 auto; width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .metric {
+      border-left: 2px solid var(--faint);
+      padding-left: 1.25rem;
+    }
+    .metric-num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      letter-spacing: -.02em;
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    .metric-label { font-size: .78rem; color: var(--mid); letter-spacing: .05em; }
+
+    /* Tools logos row */
+    .tools-section {
+      border-top: var(--rule);
+      padding: 2rem var(--col);
+      max-width: var(--max); margin: 0 auto; width: 100%;
+    }
+    .tools-label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); margin-bottom: 1.25rem; }
+    .tools-row { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+    .tool-chip {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding: .4rem .9rem;
+      border: var(--rule);
+      color: var(--mid);
+      background: #fafafa;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       ABOUT PAGE
+    ══════════════════════════════════════════════════════════════ */
+    .section-hero {
+      padding: 6rem var(--col) 4rem;
+      max-width: var(--max); margin: 0 auto;
+      border-bottom: var(--rule);
+    }
+    .section-hero .tag { margin-bottom: 1rem; display: block; }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      max-width: 600px;
+    }
+
+    .about-body {
+      padding: 4rem var(--col);
+      max-width: var(--max); margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-aside {}
+    .aside-photo {
+      width: 100%; aspect-ratio: 3/4;
+      background: var(--faint);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .aside-photo .photo-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .5rem;
+    }
+    .aside-photo .ph-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 2px solid #ccc;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .aside-photo .ph-icon svg { opacity: .3; }
+    .aside-photo .ph-label { font-size: .72rem; color: #bbb; letter-spacing: .1em; text-transform: uppercase; }
+
+    .about-info-row { display: flex; justify-content: space-between; padding: .75rem 0; border-bottom: var(--rule); }
+    .about-info-row:first-child { border-top: var(--rule); }
+    .info-key { font-size: .78rem; color: var(--mid); }
+    .info-val { font-size: .78rem; font-weight: 500; }
+
+    .about-main {}
+    .about-intro {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .about-body-text {
+      font-size: .95rem;
+      color: var(--mid);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .skills-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .skill-group-title {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 1rem;
+    }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      font-size: .88rem;
+      padding: .45rem 0;
+      border-bottom: var(--rule);
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .skill-list li::before { content: '—'; color: var(--faint); font-size: .7rem; }
+
+    /* ══════════════════════════════════════════════════════════════
+       PROJECTS PAGE
+    ══════════════════════════════════════════════════════════════ */
+    .projects-body {
+      padding: 4rem var(--col);
+      max-width: var(--max); margin: 0 auto;
+    }
+
+    .projects-filter {
+      display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .5rem 1.1rem;
+      border: var(--rule);
+      background: none;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .project-card {
+      background: #fafafa;
+      padding: 2rem;
+      border: var(--rule);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .project-card:hover { background: var(--white); }
+    .project-card:hover .project-arrow { transform: translate(3px, -3px); }
+
+    .project-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      color: var(--faint);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .project-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .project-tag {
+      font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+      padding: .25rem .6rem;
+      border: var(--rule);
+      color: var(--mid);
+    }
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      margin-bottom: .75rem;
+      line-height: 1.25;
+    }
+    .project-desc {
+      font-size: .85rem;
+      color: var(--mid);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .project-arrow {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .2s var(--ease);
+    }
+    .project-placeholder {
+      width: 100%; height: 160px;
+      background: var(--faint);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .project-placeholder svg { opacity: .2; }
+
+    /* ══════════════════════════════════════════════════════════════
+       RESUME PAGE
+    ══════════════════════════════════════════════════════════════ */
+    .resume-body {
+      padding: 4rem var(--col);
+      max-width: var(--max); margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .resume-sidebar {}
+    .sidebar-section { margin-bottom: 2.5rem; }
+    .sidebar-heading {
+      font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: 1rem;
+      padding-bottom: .75rem; border-bottom: var(--rule);
+    }
+    .sidebar-item { font-size: .85rem; padding: .35rem 0; color: var(--mid); }
+    .sidebar-item strong { color: var(--ink); display: block; font-weight: 500; }
+
+    .skill-tag-wrap { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .skill-tag {
+      font-size: .72rem; padding: .3rem .7rem;
+      border: var(--rule); color: var(--mid);
+    }
+
+    .resume-main {}
+    .resume-section { margin-bottom: 3.5rem; }
+    .resume-heading {
+      font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: 1.5rem;
+      padding-bottom: .75rem; border-bottom: var(--rule);
+    }
+
+    .experience-item { padding: 1.5rem 0; border-bottom: var(--rule); }
+    .experience-item:last-child { border-bottom: none; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .5rem; }
+    .exp-title { font-size: 1rem; font-weight: 500; }
+    .exp-period {
+      font-size: .72rem; color: var(--mid);
+      letter-spacing: .06em; white-space: nowrap;
+    }
+    .exp-company { font-size: .85rem; color: var(--mid); margin-bottom: .75rem; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: .85rem; color: var(--mid);
+      padding: .3rem 0 .3rem 1.25rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '–';
+      position: absolute; left: 0;
+      color: var(--faint);
+    }
+
+    .resume-download {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      padding: .85rem 1.75rem;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      transition: all .2s;
+      margin-bottom: 3rem;
+    }
+    .resume-download:hover { background: var(--ink); color: var(--white); }
+
+    /* ══════════════════════════════════════════════════════════════
+       CONTACT PAGE
+    ══════════════════════════════════════════════════════════════ */
+    .contact-body {
+      padding: 4rem var(--col) 6rem;
+      max-width: var(--max); margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-left {}
+    .contact-intro {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: var(--mid);
+      margin-bottom: 2.5rem;
+      max-width: 380px;
+    }
+
+    .contact-links { list-style: none; }
+    .contact-links li {
+      padding: 1.1rem 0;
+      border-bottom: var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .contact-links li:first-child { border-top: var(--rule); }
+    .contact-link-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+    .contact-link-val {
+      font-size: .88rem; font-weight: 500;
+      color: var(--ink); text-decoration: none;
+      transition: opacity .2s;
+    }
+    .contact-link-val:hover { opacity: .5; }
+
+    .contact-right {}
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label {
+      display: block;
+      font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: .6rem;
+    }
+    .form-input, .form-textarea {
+      width: 100%; padding: .85rem 1rem;
+      border: var(--rule);
+      background: #fafafa;
+      font-family: var(--sans);
+      font-size: .9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, background .2s;
+      resize: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--ink);
+      background: var(--white);
+    }
+    .form-textarea { height: 140px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--ink); color: var(--white);
+      border: none;
+      font-family: var(--sans);
+      font-size: .78rem; font-weight: 500;
+      letter-spacing: .12em; text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .form-submit:hover { background: #333; transform: translateY(-2px); }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      border-top: var(--rule);
+      padding: 2rem var(--col);
+      max-width: var(--max); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: .78rem; color: var(--mid); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--mid); text-decoration: none; transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ── Mobile ──────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 5rem; }
+      .hero-visual { justify-content: flex-start; }
+      .hero-card { max-width: 360px; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .about-body { grid-template-columns: 1fr; gap: 2.5rem; }
+      .aside-photo { max-width: 280px; aspect-ratio: 1/1; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .resume-body { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-body { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { gap: 1.5rem; }
+      .nav-cta { display: none; }
+    }
+    @media (max-width: 600px) {
+      :root { --col: 1.25rem; }
+      .nav-links { display: none; }
+      .metrics-strip { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" data-page="home">Shuangquan<span>Li</span></a>
+      <ul class="nav-links">
+        <li><a href="#" data-page="home"    class="active">Home</a></li>
+        <li><a href="#" data-page="about">About</a></li>
+        <li><a href="#" data-page="projects">Projects</a></li>
+        <li><a href="#" data-page="resume">Resume</a></li>
+        <li><a href="#" data-page="contact">Contact</a></li>
+      </ul>
+      <a href="#" class="nav-cta" data-page="contact">Get in Touch</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HOME PAGE
+  ══════════════════════════════════════════════ -->
+  <section class="page active" id="home">
+    <div class="hero container">
+      <div class="hero-left">
+        <p class="hero-eyebrow">Data Analyst &amp; Visualization Specialist</p>
+        <h1 class="hero-headline">
+         Turning economic data<br>into <em>actionable insights</em>
+        </h1>
+        <p class="hero-sub">
+          I am a Master's student in Economics at Northeastern University with a strong focus on data analysis, econometrics, and applied machine learning. 
+
+I build data-driven solutions using causal inference and modern analytical tools to solve real-world problems. through rigorous analysis, 
+          compelling visualizations, and actionable insights.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary" data-page="projects">View My Work</a>
+          <a href="#" class="btn-ghost" data-page="about">
+            About Me
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <p class="card-label">Skills Overview</p>
+          <div class="stat-row">
+            <div class="stat-bar-wrap">
+              <div class="stat-label">SQL &amp; Data Modeling</div>
+              <div class="stat-bar"><div class="stat-fill" style="width:92%"></div></div>
+            </div>
+            <div class="stat-num">92</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-bar-wrap">
+              <div class="stat-label">Python / Pandas</div>
+              <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
+            </div>
+            <div class="stat-num">85</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-bar-wrap">
+              <div class="stat-label">Tableau / Power BI</div>
+              <div class="stat-bar"><div class="stat-fill" style="width:88%"></div></div>
+            </div>
+            <div class="stat-num">88</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-bar-wrap">
+              <div class="stat-label">Statistical Analysis</div>
+              <div class="stat-bar"><div class="stat-fill" style="width:78%"></div></div>
+            </div>
+            <div class="stat-num">78</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric">
+        <div class="metric-num">—</div>
+        <div class="metric-label">Years Experience</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">—</div>
+        <div class="metric-label">Projects Completed</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">—</div>
+        <div class="metric-label">Datasets Analyzed</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">—</div>
+        <div class="metric-label">Clients Served</div>
+      </div>
+    </div>
+
+    <div class="tools-section">
+      <p class="tools-label">Core Tools</p>
+      <div class="tools-row">
+        <span class="tool-chip">Python</span>
+        <span class="tool-chip">SQL</span>
+        <span class="tool-chip">Tableau</span>
+        <span class="tool-chip">Power BI</span>
+        <span class="tool-chip">Excel</span>
+        <span class="tool-chip">R</span>
+        <span class="tool-chip">dbt</span>
+        <span class="tool-chip">Snowflake</span>
+        <span class="tool-chip">BigQuery</span>
+      </div>
+    </div>
+
+    <footer>
+      <span class="footer-copy">© 2025 Shuangquan Li</span>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Kaggle</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT PAGE
+  ══════════════════════════════════════════════ -->
+  <section class="page" id="about">
+    <div class="section-hero container">
+      <span class="tag">About Me</span>
+      <h2 class="section-title">
+        A data analyst driven by curiosity &amp; precision.
+      </h2>
+    </div>
+
+    <div class="about-body">
+      <div class="about-aside">
+        <div class="aside-photo">
+          <div class="photo-placeholder">
+            <div class="ph-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="4" stroke="#999" stroke-width="1.5"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#999" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="ph-label">Photo</span>
+          </div>
+        </div>
+
+        <div class="about-info-row"><span class="info-key">Location</span><span class="info-val">—</span></div>
+        <div class="about-info-row"><span class="info-key">Experience</span><span class="info-val">—</span></div>
+        <div class="about-info-row"><span class="info-key">Education</span><span class="info-val">—</span></div>
+        <div class="about-info-row"><span class="info-key">Availability</span><span class="info-val">—</span></div>
+        <div class="about-info-row"><span class="info-key">Languages</span><span class="info-val">—</span></div>
+      </div>
+
+      <div class="about-main">
+        <p class="about-intro">
+          Placeholder introduction — a compelling 1–2 sentence headline about your background and what makes you unique as a data analyst.
+        </p>
+        <p class="about-body-text">
+          Paragraph one: your professional background, the industries you've worked in, and the kinds of problems you love to solve. Keep it concise and specific to your actual experience.
+        </p>
+        <p class="about-body-text">
+          Paragraph two: your approach to data analysis — how you think, what frameworks you use, and why good communication of insights matters to you.
+        </p>
+        <p class="about-body-text">
+          Paragraph three (optional): a personal note — what drives you outside of work, any side projects, hobbies, or passions that inform your analytical thinking.
+        </p>
+
+        <div class="skills-grid">
+          <div>
+            <p class="skill-group-title">Analytics &amp; Data</p>
+            <ul class="skill-list">
+              <li>SQL &amp; Database Design</li>
+              <li>Python / Pandas / NumPy</li>
+              <li>Statistical Modeling</li>
+              <li>A/B Testing</li>
+              <li>Machine Learning Basics</li>
+            </ul>
+          </div>
+          <div>
+            <p class="skill-group-title">Visualization &amp; BI</p>
+            <ul class="skill-list">
+              <li>Tableau</li>
+              <li>Power BI</li>
+              <li>Looker / LookML</li>
+              <li>Matplotlib / Seaborn</li>
+              <li>Google Data Studio</li>
+            </ul>
+          </div>
+          <div>
+            <p class="skill-group-title">Data Engineering</p>
+            <ul class="skill-list">
+              <li>dbt</li>
+              <li>Snowflake / BigQuery</li>
+              <li>ETL Pipelines</li>
+              <li>Airflow (basic)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="skill-group-title">Soft Skills</p>
+            <ul class="skill-list">
+              <li>Stakeholder Communication</li>
+              <li>Data Storytelling</li>
+              <li>Cross-functional Collaboration</li>
+              <li>Project Management</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span class="footer-copy">© 2025 Shuangquan Li</span>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Kaggle</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROJECTS PAGE
+  ══════════════════════════════════════════════ -->
+  <section class="page" id="projects">
+    <div class="section-hero container">
+      <span class="tag">Selected Work</span>
+      <h2 class="section-title">
+        Projects that tell a story through data.
+      </h2>
+    </div>
+
+    <div class="projects-body">
+      <div class="projects-filter">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Dashboards</button>
+        <button class="filter-btn">Machine Learning</button>
+        <button class="filter-btn">SQL</button>
+        <button class="filter-btn">Python</button>
+        <button class="filter-btn">Visualization</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="#999" stroke-width="1.5"/>
+              <path d="M8 17V13M12 17V9M16 17V11" stroke="#999" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="project-num">01</div>
+          <div class="project-tags">
+            <span class="project-tag">Tableau</span>
+            <span class="project-tag">SQL</span>
+          </div>
+          <h3 class="project-title">Project Title Placeholder</h3>
+          <p class="project-desc">Brief description of the project, the problem it solved, and key outcomes or metrics. Keep it to 2–3 sentences.</p>
+          <a href="https://github.com/shuangquan-li-con/ECON5200-37499-Applied-Data-Analytics-in-Economics" class="project-arrow" target="_blank">
+  
+            View Project
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#999" stroke-width="1.5"/>
+              <path d="M12 3v9l5 3" stroke="#999" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="project-num">02</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">ML</span>
+          </div>
+          <h3 class="project-title">Project Title Placeholder</h3>
+          <p class="project-desc">Brief description of the project, the problem it solved, and key outcomes or metrics. Keep it to 2–3 sentences.</p>
+          <a href="https://github.com/shuangquan-li-con/ECON5200-37499-Applied-Data-Analytics-in-Economics" class="project-arrow" target="_blank">
+  
+            View Project
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <div class="project-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <path d="M3 17l5-5 4 4 9-10" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="project-num">03</div>
+          <div class="project-tags">
+            <span class="project-tag">Power BI</span>
+            <span class="project-tag">DAX</span>
+          </div>
+          <h3 class="project-title">Project Title Placeholder</h3>
+          <p class="project-desc">Brief description of the project, the problem it solved, and key outcomes or metrics. Keep it to 2–3 sentences.</p>
+          <a href="https://github.com/shuangquan-li-con/ECON5200-37499-Applied-Data-Analytics-in-Economics" class="project-arrow" target="_blank">
+  
+            View Project
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card">
+          <div class="project-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <ellipse cx="12" cy="12" rx="9" ry="5" stroke="#999" stroke-width="1.5"/>
+              <path d="M3 12c0 2.76 4.03 5 9 5s9-2.24 9-5" stroke="#999" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="project-num">04</div>
+          <div class="project-tags">
+            <span class="project-tag">SQL</span>
+            <span class="project-tag">dbt</span>
+          </div>
+          <h3 class="project-title">Project Title Placeholder</h3>
+          <p class="project-desc">Brief description of the project, the problem it solved, and key outcomes or metrics. Keep it to 2–3 sentences.</p>
+          <a href="https://github.com/shuangquan-li-con/ECON5200-37499-Applied-Data-Analytics-in-Economics" class="project-arrow" target="_blank">
+  
+            View Project
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card">
+          <div class="project-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="#999" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="#999" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="#999" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="#999" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="project-num">05</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Visualization</span>
+          </div>
+          <h3 class="project-title">Project Title Placeholder</h3>
+          <p class="project-desc">Brief description of the project, the problem it solved, and key outcomes or metrics. Keep it to 2–3 sentences.</p>
+          <a href="https://github.com/shuangquan-li-con/ECON5200-37499-Applied-Data-Analytics-in-Economics" class="project-arrow" target="_blank">
+  
+            View Project
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card">
+          <div class="project-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <path d="M12 4v4M12 16v4M4 12h4M16 12h4" stroke="#999" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="3" stroke="#999" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="project-num">06</div>
+          <div class="project-tags">
+            <span class="project-tag">R</span>
+            <span class="project-tag">Statistics</span>
+          </div>
+          <h3 class="project-title">Project Title Placeholder</h3>
+          <p class="project-desc">Brief description of the project, the problem it solved, and key outcomes or metrics. Keep it to 2–3 sentences.</p>
+          <a href="https://github.com/shuangquan-li-con/ECON5200-37499-Applied-Data-Analytics-in-Economics" class="project-arrow" target="_blank">
+  
+            View Project
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <span class="footer-copy">© 2025 Shuangquan Li</span>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Kaggle</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       RESUME PAGE
+  ══════════════════════════════════════════════ -->
+  <section class="page" id="resume">
+    <div class="section-hero container">
+      <span class="tag">Résumé</span>
+      <h2 class="section-title">
+        Experience, education &amp; certifications.
+      </h2>
+    </div>
+
+    <div class="resume-body">
+      <div class="resume-sidebar">
+
+        <button class="resume-download">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 2v7M4 6l3 3 3-3M2 10v2h10v-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Download PDF
+        </button>
+
+        <div class="sidebar-section">
+          <p class="sidebar-heading">Contact</p>
+         <div class="sidebar-item">Email<strong>li.shuangq@northeastern.edu</strong></div>
+<div class="sidebar-item">GitHub<strong>github.com/shuangquan-li-con</strong></div>
+<div class="sidebar-item">Location<strong>Boston, MA</strong></div>
+        </div>
+
+        <div class="sidebar-item">
+  <strong>M.S. in Economics</strong>
+  Northeastern University · 2024–2026
+</div>
+<div class="sidebar-item" style="margin-top:.75rem">
+  <strong>B.A. in Economics</strong>
+  University of Nottingham Ningbo China · 2020–2024
+</div>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-heading">Certifications</p>
+          <div class="sidebar-item"><strong>Certification Name</strong>Issuer · Year</div>
+          <div class="sidebar-item" style="margin-top:.75rem"><strong>Certification Name</strong>Issuer · Year</div>
+          <div class="sidebar-item" style="margin-top:.75rem"><strong>Certification Name</strong>Issuer · Year</div>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-heading">Top Skills</p>
+          <div class="skill-tag-wrap">
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Tableau</span>
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">dbt</span>
+            <span class="skill-tag">R</span>
+            <span class="skill-tag">BigQuery</span>
+            <span class="skill-tag">Snowflake</span>
+            <span class="skill-tag">Excel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-main">
+        <div class="resume-section">
+          <p class="resume-heading">Work Experience</p>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <span class="exp-title">Data Analyst Intern</span>
+              <span class="exp-period">07 2025 – 12 2025</span>
+            </div>
+            <p class="exp-company">Blue Universe Digital Technology Co., Ltd. · China</p>
+            <ul class="exp-bullets">
+              <li>Cleaned and reconciled financial datasets for VR exhibitions and cultural-product projects to improve reporting accuracy.</li>
+              <li>Designed weekly KPI dashboards in Excel to monitor project performance and support management decisions.</li>
+              <li>Coordinated contract, invoicing, and collections workflows across finance, legal, and IT teams.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <span class="exp-title">Business Operations & Risk Analysis Intern / Beijing</span>
+              <span class="exp-period">06 2023 – 09 2023</span>
+            </div>
+            <p class="exp-company">Taiping Insurance Company / Harbin</p>
+            <ul class="exp-bullets">
+              <li>Conducted risk assessment on 15 auto repair vendors using external business and financial data sources.</li>
+              <li>Built a weighted scoring model to support vendor reliability evaluation and risk-control decisions.</li>
+              <li>Produced visual reports across departments to improve transparency and reduce meeting preparation time.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <p class="resume-heading">Notable Projects</p>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <span class="exp-title">IV Causal Inference: Family Size & Labor Supply</span>
+              <span class="exp-period">2026</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Replicated Angrist & Evans (1998) to estimate the causal impact of family size on female labor supply using instrumental variables.</li>
+              <li>Implemented manual two-stage least squares (2SLS), including first-stage and second-stage regressions.</li>
+              <li>Tested instrument strength using first-stage F-statistics and validated identification assumptions.</li>
+              <li>Extended the analysis by incorporating additional control variables and robustness checks.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <span class="exp-title">Time Series Forecasting & Volatility Modeling</span>
+              <span class="exp-period">2026</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Built a time series pipeline to analyze macroeconomic and financial data using SARIMA and GARCH models.</li>
+              <li>Diagnosed non-stationarity with ADF tests and applied differencing to achieve stationarity.</li>
+              <li>Modeled volatility clustering in financial returns using GARCH(1,1) and interpreted persistence parameters.</li>
+              <li>Evaluated forecast accuracy using backtesting and metrics such as MASE.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <span class="exp-title">RAG System for FOMC Minutes Analysis</span>
+              <ul class="exp-bullets">
+               <li>Developed a Retrieval-Augmented Generation (RAG) system to analyze Federal Reserve meeting minutes.</li>
+               <li>Built a vector database using embeddings and implemented semantic search with LangChain and ChromaDB.</li>
+               <li>Designed a pipeline combining document retrieval and LLM generation to produce grounded answers.</li>
+               <li>Compared RAG outputs with direct LLM responses to evaluate hallucination and answer accuracy.</li>
+            </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span class="footer-copy">© 2025 Shuangquan Li</span>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Kaggle</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT PAGE
+  ══════════════════════════════════════════════ -->
+  <section class="page" id="contact">
+    <div class="section-hero container">
+      <span class="tag">Contact</span>
+      <h2 class="section-title">
+        Let's work together.
+      </h2>
+    </div>
+
+    <div class="contact-body">
+      <div class="contact-left">
+        <p class="contact-intro">
+          Have a project in mind, a question about my work, or just want to connect? I'd love to hear from you.
+        </p>
+
+        <ul class="contact-links">
+          <li>
+            <span class="contact-link-label">Email</span>
+            <a href="mailto:hello@example.com" class="contact-link-val">hello@example.com</a>
+          </li>
+          <li>
+            <span class="contact-link-label">LinkedIn</span>
+            <a href="#" class="contact-link-val">linkedin.com/in/—</a>
+          </li>
+          <li>
+            <span class="contact-link-label">GitHub</span>
+            <a href="#" class="contact-link-val">github.com/—</a>
+          </li>
+          <li>
+            <span class="contact-link-label">Kaggle</span>
+            <a href="#" class="contact-link-val">kaggle.com/—</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-right">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="—" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="—" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input class="form-input" type="text" placeholder="—" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about your project or inquiry…"></textarea>
+        </div>
+        <button class="form-submit">Send Message</button>
+      </div>
+    </div>
+
+    <footer>
+      <span class="footer-copy">© 2025 Shuangquan Li</span>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Kaggle</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ═══ JS ═══ -->
+  <script>
+    // ── SPA navigation ────────────────────────────────────────────
+    const pages   = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('[data-page]');
+
+    function showPage(id) {
+      pages.forEach(p => { p.classList.toggle('active', p.id === id); });
+      navLinks.forEach(a => {
+        if (a.tagName === 'A' && a.dataset.page) {
+          a.classList.toggle('active', a.dataset.page === id);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    navLinks.forEach(el => {
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        showPage(el.dataset.page);
+      });
+    });
+
+    // ── Sticky nav shadow ─────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // ── Filter buttons (Projects) ─────────────────────────────────
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.projects-filter').querySelectorAll('.filter-btn')
+          .forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
